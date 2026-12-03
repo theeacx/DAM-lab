@@ -1,16 +1,26 @@
 package com.example.lab9.datamodel;
 
+import androidx.room.Entity;
+import androidx.room.Ignore;
+import androidx.room.PrimaryKey;
+
 import java.io.Serializable;
 import java.util.Objects;
-
+@Entity(tableName = "courses")
 public class Course implements Serializable {
 
+    @PrimaryKey(autoGenerate = true)
+    private long id;
     private String title;
     private String teacher;
     private int credits;
     private int semester;
     private boolean optional;
 
+    public Course() {
+
+    }
+    @Ignore
     public Course(String title, String teacher, int credits, int semester, boolean optional) {
         this.title = title;
         this.teacher = teacher;
@@ -19,6 +29,13 @@ public class Course implements Serializable {
         this.optional = optional;
     }
 
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
     public String getTitle() {
         return title;
     }

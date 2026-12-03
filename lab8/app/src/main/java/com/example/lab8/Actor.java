@@ -50,4 +50,14 @@ public class Actor implements Serializable {
 
     public void setHollywoodFamous(boolean hollywoodFamous) { this.hollywoodFamous = hollywoodFamous; }
 
+    @Override
+    public String toString() {
+        return name + ";" + citizenship + ";" + dateOfBirth + ";" + imageUrl + ";" + hollywoodFamous;
+    }
+
+    public static Actor fromString(String line) {
+        String[] f = line.split(";");
+        return new Actor(f[0], f[1], LocalDate.parse(f[2]), f[3], Boolean.parseBoolean(f[4]));
+    }
+
 }

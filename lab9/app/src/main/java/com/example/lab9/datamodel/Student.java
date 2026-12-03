@@ -1,21 +1,46 @@
 package com.example.lab9.datamodel;
 
+import androidx.room.Entity;
+import androidx.room.ForeignKey;
+import androidx.room.Ignore;
+import androidx.room.Index;
+import androidx.room.PrimaryKey;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Objects;
-
+//1 study group has many students (1 to many)
+@Entity(tableName = "students", foreignKeys = @ForeignKey(entity = StudyGroup.class,
+        parentColumns = "id",
+        childColumns = "groupId", onDelete = ForeignKey.CASCADE),
+        indices = @Index("groupId"))
 public class Student implements Serializable {
+
+    @PrimaryKey(autoGenerate = true)
+    private long id;
 
     private String name;
     private String email;
     private Date birthDate;
     private float scholarship;
     private boolean budget;
+
+    @Ignore
     private StudyGroup group;
+
+    @Ignore
     private StudentCard card;
+
+    @Ignore
     private ArrayList<Enrollment> grades = new ArrayList<>();
 
+    private long groupId;
+
+    public Student() {
+
+    }
+    @Ignore
     public Student(String name, String email, Date birthDate, float scholarship, boolean budget, StudyGroup group, StudentCard card) {
         this.name = name;
         this.email = email;
@@ -23,7 +48,24 @@ public class Student implements Serializable {
         this.scholarship = scholarship;
         this.budget = budget;
         this.group = group;
+        this.groupId = group.getId();
         this.card = card;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public long getGroupId() {
+        return groupId;
+    }
+
+    public void setGroupId(long groupId) {
+        this.groupId = groupId;
     }
 
     public String getName() {

@@ -2,6 +2,7 @@ package com.example.lab8;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
 
@@ -20,6 +21,17 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.snackbar.Snackbar;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.BufferedReader;
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
@@ -32,6 +44,9 @@ public class ActorActivity extends AppCompatActivity implements ActorAdapter.OnA
 
     private static final String PREFS = "actors_pref";
     private static final String KEY_LAST = "last_actor";
+    private static final String TXT_FILE = "added.txt";
+    private static final String BIN_FILE = "added.bin";
+    private static final String JSON_FILE = "added.json";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -97,6 +112,10 @@ public class ActorActivity extends AppCompatActivity implements ActorAdapter.OnA
 
                 "https://picsum.photos/seed/marceliures/600/900", false));
 
+        loadTextFile();
+        loadBinaryFile();
+        loadJsonFile();
+
         rv = findViewById(R.id.rvActors);
         rv.setLayoutManager(new LinearLayoutManager(this));
         adapter =  new ActorAdapter(actors, this);
@@ -120,6 +139,9 @@ public class ActorActivity extends AppCompatActivity implements ActorAdapter.OnA
                 adapter.notifyItemInserted(actors.size()-1);
                 rv.scrollToPosition(actors.size()-1);
                 Toast.makeText(this, R.string.msg_actor_added, Toast.LENGTH_SHORT).show();
+                saveTextFile(actor);
+                saveBinaryFile(actor);
+                saveJsonFile(actor);
             } else {
                 actors.set(position,actor);
                 adapter.notifyItemChanged(position);
@@ -193,4 +215,100 @@ public class ActorActivity extends AppCompatActivity implements ActorAdapter.OnA
     private String loadLastActor() {
         return getSharedPreferences(PREFS, MODE_PRIVATE).getString(KEY_LAST, "NOBODY");
     }
+
+    private void saveTextFile(Actor actor) {
+        try {
+            FileOutputStream out = openFileOutput(TXT_FILE,MODE_APPEND);
+            out.write((actor + "\n").getBytes(StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private void loadTextFile() {
+        try {
+            BufferedReader reader = new BufferedReader(new InputStreamReader(openFileInput(TXT_FILE), StandardCharsets.UTF_8));
+            String line;
+            while((line = reader.readLine())!= null) {
+                if(!line.isEmpty()) {
+                    actors.add(Actor.fromString(line));
+                }
+            }
+        } catch (FileNotFoundException e) {
+            Log.e("ActorActivity", "no file yet");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private void saveBinaryFile(Actor actor) {
+        try {
+            DataOutputStream out = new DataOutputStream(openFileOutput(BIN_FILE, MODE_APPEND));
+            out.writeUTF(actor.getName());
+            out.writeUTF(actor.getCitizenship());
+            out.writeLong(actor.getDateOfBirth().toEpochDay());
+            out.writeUTF(actor.getImageUrl());
+            out.writeBoolean(actor.isHollywoodFamous());
+        } catch (FileNotFoundException e) {
+            throw new RuntimeException(e);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private void loadBinaryFile() {
+        try {
+            DataInputStream in = new DataInputStream(openFileInput(BIN_FILE));
+            while(in.available() >0) {
+                String name = in.readUTF();
+                String citizenship = in.readUTF();
+                LocalDate born = LocalDate.ofEpochDay(in.readLong());
+                String url = in.readUTF();
+                boolean isFamous = in.readBoolean();
+                actors.add(new Actor(name, citizenship,born, url, isFamous));
+            }
+        } catch (FileNotFoundException e) {
+            Log.e("ActorActivity", "bin file not existent yet");
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private void saveJsonFile(Actor actor) {
+        try (FileOutputStream out = openFileOutput(JSON_FILE, MODE_APPEND)) {
+            JSONObject obj = new JSONObject();
+            obj.put("name", actor.getName());
+            obj.put("citizenship", actor.getCitizenship());
+            obj.put("dateOfBirth", actor.getDateOfBirth().toString());
+            obj.put("imageUrl", actor.getImageUrl());
+            obj.put("hollywoodFamous", actor.isHollywoodFamous());
+            out.write((obj.toString() + "\n").getBytes(StandardCharsets.UTF_8));
+        } catch (IOException | JSONException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private void loadJsonFile() {
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(
+                openFileInput(JSON_FILE), StandardCharsets.UTF_8))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                if (line.isBlank()) continue;
+                JSONObject obj = new JSONObject(line);
+                actors.add(new Actor(
+                        obj.getString("name"),
+                        obj.getString("citizenship"),
+                        LocalDate.parse(obj.getString("dateOfBirth")),
+                        obj.getString("imageUrl"),
+                        obj.getBoolean("hollywoodFamous")));
+            }
+        } catch (FileNotFoundException e) {
+            Log.e("ActorActivity", "no json file yet");
+        } catch (IOException | JSONException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+
+
 }
