@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Faculty</string>
+
+    <string name="title_add_group">Add group</string>
+    <string name="title_add_student">Add student</string>
+    <string name="title_add_course">Add course</string>
+    <string name="title_add_grade">Add grade</string>
+
+    <string name="menu_add_student">Add student</string>
+    <string name="menu_add_group">Add group</string>
+    <string name="menu_add_course">Add course</string>
+    <string name="menu_add_grade">Add grade</string>
+
+    <string name="all_groups">All groups</string>
+    <string name="label_group">Group</string>
+    <string name="students_count">%1$d students</string>
+    <string name="tab_groups">Group averages</string>
+    <string name="tab_courses">Courses</string>
+    <string name="tab_top">Top students</string>
+    <string name="stat_group">Group %1$s • %2$d students • average %3$s</string>
+    <string name="stat_course">%1$s • %2$d credits • %3$d grades • average %4$s</string>
+    <string name="stat_top">%1$d. %2$s (group %3$s) • %4$s</string>
+
+    <string name="student_info">Group %1$s • born %2$s</string>
+    <string name="student_money_budget">Budget • scholarship %1$.1f RON</string>
+    <string name="student_money_fee">Tuition fee • scholarship %1$.1f RON</string>
+    <string name="student_card">Card %1$s</string>
+    <string name="student_no_card">No card</string>
+    <string name="student_grades">%1$d grades</string>
+    <string name="student_no_grades">no grades</string>
+
+    <string name="delete_title">Delete student</string>
+    <string name="delete_message">Delete %1$s?</string>
+    <string name="delete">Delete</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="save">Save</string>
+    <string name="hint_group_name">Group name (e.g. 1087)</string>
+    <string name="hint_year">Year of study (1-4)</string>
+    <string name="label_specialization">Specialization</string>
+    <string name="hint_student_name">Full name</string>
+    <string name="hint_email">Email</string>
+    <string name="label_birth_date">Birth date</string>
+    <string name="hint_scholarship">Scholarship (RON)</string>
+    <string name="label_budget">Budget place (no tuition fee)</string>
+    <string name="label_card">Student card (optional)</string>
+    <string name="hint_card_number">Card number</string>
+    <string name="label_card_issued">Issued on</string>
+    <string name="hint_card_balance">Canteen balance (RON)</string>
+    <string name="hint_course_title">Course title</string>
+    <string name="hint_teacher">Teacher</string>
+    <string name="hint_credits">Credits (1-10)</string>
+    <string name="label_semester">Semester</string>
+    <string name="semester_1">Semester 1</string>
+    <string name="semester_2">Semester 2</string>
+    <string name="label_optional">Optional course</string>
+    <string name="label_student">Student</string>
+    <string name="label_course">Course</string>
+    <string name="label_grade">Grade</string>
+    <string name="label_exam_date">Exam date</string>
+
+    <string name="err_required">Required</string>
+    <string name="err_number">Not a valid number</string>
+    <string name="err_year">The year must be between 1 and 4</string>
+    <string name="err_credits">The credits must be between 1 and 10</string>
+    <string name="err_email">Not a valid email</string>
+    <string name="err_no_groups">Add a group first</string>
+    <string name="err_no_students_courses">You need at least one student and one course</string>
+    <string name="err_grade_exists">This student already has a grade at this course</string>
+</resources>
